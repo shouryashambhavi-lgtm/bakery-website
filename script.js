@@ -4,26 +4,29 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
 const IMG = 'images/';
 
-const card = (p) => `
-  <article class="card rv">
-    <div class="im">
-      ${p.img ? `<img src="${IMG}${p.img}.webp" alt="${p.name}" loading="lazy">` : '<div class="ph" role="img" aria-label="Photo not supplied">♜</div>'}
-    </div>
-    <div class="b">
-      <span class="tag">
-        ${p.cat}
-        ${p.diet ? `<span class="dt ${p.diet}">${p.diet === 'veg' ? 'Veg' : 'Egg'}</span>` : ''}
-      </span>
-      <h3>${p.name}</h3>
-      ${p.desc ? `<p>${p.desc}</p>` : '<p class="sm">No description listed.</p>'}
-      <div class="pr">
-        ${inr(p.price)}
-        ${p.was ? `<s>${inr(p.was)}</s>` : ''}
+const card = (p) => {
+  if (!p) return '';
+  return `
+    <article class="card rv">
+      <div class="im">
+        ${p.img ? `<img src="${IMG}${p.img}.webp" alt="${p.name}" loading="lazy">` : '<div class="ph" role="img" aria-label="Photo not supplied">♜</div>'}
       </div>
-      ${p.was || p.note ? `<span class="sm">${p.was ? 'Promotional price' : ''}${p.was && p.note ? '; ' : ''}${p.note || ''}</span>` : ''}
-    </div>
-  </article>
-`;
+      <div class="b">
+        <span class="tag">
+          ${p.cat}
+          ${p.diet ? `<span class="dt ${p.diet}">${p.diet === 'veg' ? 'Veg' : 'Egg'}</span>` : ''}
+        </span>
+        <h3>${p.name}</h3>
+        ${p.desc ? `<p>${p.desc}</p>` : '<p class="sm">No description listed.</p>'}
+        <div class="pr">
+          ${inr(p.price)}
+          ${p.was ? `<s>${inr(p.was)}</s>` : ''}
+        </div>
+        ${p.was || p.note ? `<span class="sm">${p.was ? 'Promotional price' : ''}${p.was && p.note ? '; ' : ''}${p.note || ''}</span>` : ''}
+      </div>
+    </article>
+  `;
+};
 
 function chips(box, items, on) {
   box.innerHTML = ['All', ...items]
@@ -82,7 +85,7 @@ const HL = $('#hl');
 if (HL) {
   HL.innerHTML = HL.dataset.ids
     .split(',')
-    .map((i) => card(PRODUCTS.find((p) => p.img === i)))
+    .map((i) => card(PRODUCTS.find((p) => p.img === i.trim())))
     .join('');
 }
 
@@ -135,14 +138,14 @@ if (F) {
   F.date.min = new Date().toISOString().slice(0, 10);
 
   F.file.addEventListener('change', () => {
-    $('#fn').textContent = F.file.files ? F.file.files.name + ' (demo only, not uploaded)' : '';
+    $('#fn').textContent = F.file.files[0] ? F.file.files[0].name + ' (demo only, not uploaded)' : '';
   });
 
   F.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (n) => F[n].value.trim();
     const ph = v('phone').replace(/\D/g, '');
-    const sv = parseInt(v('serv'));
+    const sv = parseInt(v('serv'), 10);
     const er = [];
 
     if (v('cname').length < 2) er.push('Enter your name.');
@@ -187,9 +190,9 @@ if (H) {
     if (s < 3) {
       H.innerHTML = `
         <p class="tag">Step ${s + 1} of 3</p>
-        <h2>${Q[s]}</h2>
+        <h2>${Q[s][0]}</h2>
         <div class="opts">
-          ${Q[s].map((o) => `<button class="chip" data-o="${o}">${o}</button>`).join('')}
+          ${Q[s][1].map((o) => `<button class="chip" data-o="${o}">${o}</button>`).join('')}
         </div>
       `;
       return;
@@ -264,10 +267,13 @@ if (T) {
 }
 
 // Mobile menu toggle
-$('#mb').onclick = () => {
-  const o = $('nav').classList.toggle('open');
-  $('#mb').setAttribute('aria-expanded', o);
-};
+const mb = $('#mb');
+if (mb) {
+  mb.onclick = () => {
+    const o = $('nav').classList.toggle('open');
+    mb.setAttribute('aria-expanded', o);
+  };
+}
 
 // Scroll reveal animation
 function reveal() {
@@ -307,6 +313,3 @@ if (R) {
 
   R.textContent = `Listed prices range from ${inr(lo)} to ${inr(hi)}.`;
 }
-
-
- 
