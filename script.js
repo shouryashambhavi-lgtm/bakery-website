@@ -2,8 +2,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
-// Change to '' if your .webp files are in the main root folder instead of an 'images/' subfolder
-const IMG = 'images/';
+const IMG = '';
 
 const card = (p) => `
   <article class="card rv">
@@ -21,9 +20,7 @@ const card = (p) => `
         ${inr(p.price)}
         ${p.was ? `<s>${inr(p.was)}</s>` : ''}
       </div>
-      <span class="sm">
-        Listed price on ${SRC[p.src]}${p.was ? ' (promotional)' : ''}${p.note ? '; ' + p.note : ''}
-      </span>
+      ${p.was || p.note ? `<span class="sm">${p.was ? 'Promotional price' : ''}${p.was && p.note ? '; ' : ''}${p.note || ''}</span>` : ''}
     </div>
   </article>
 `;
@@ -310,3 +307,5 @@ if (R) {
 
   R.textContent = `Listed prices range from ${inr(lo)} to ${inr(hi)}.`;
 }
+
+ 
