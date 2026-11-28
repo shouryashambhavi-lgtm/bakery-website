@@ -1,14 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Help Me Choose | Baker's Castle (student concept)</title><meta name="description" content="Three questions to find the right dessert or cake from the Baker's Castle menu.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<!-- Shared header: logo and main navigation (same on every page) -->
-<header id="top"><div class="w"><a class="brand" href="index.html"><img src="images/baker-castle-logo.png" alt="Baker's Castle logo">Baker's Castle</a>
-<button id="mb" aria-expanded="false" aria-controls="nv">Menu</button><nav id="nv" aria-label="Main"><a href="index.html">Home</a><a href="desserts.html">Desserts</a><a href="cakes.html">Cakes</a><a href="custom-cakes.html">Custom Cakes</a><a href="help-me-choose.html" aria-current="page">Help Me Choose</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<main><section class="berry"><div class="w"><p class="it" style="color:var(--gold)">Find your treat</p><h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Help Me Choose</h1><p class="lead" style="margin-top:12px;color:#f3dfd0">Three quick questions, then ideas from the listed menu.</p></div></section><section><div class="w"><div id="help" aria-live="polite"></div></div></section></main>
-<!-- Footer: contact details and academic disclosure -->
-<footer><div class="w"><div><h3>Baker's Castle</h3><p>Bakery and café in Arera Colony, Bhopal.</p></div>
-<div><h3>Visit &amp; contact</h3><a href="tel:+919669001788">+91 96690 01788</a><span>11:00 AM – 9:30 PM</span><a href="https://www.google.com/maps?q=23.21508497,77.42890175">Directions (Google Maps)</a><a href="https://www.instagram.com/bakerscastle_/">Instagram @bakerscastle_</a></div>
-<div><h3>Explore</h3><a href="index.html">Home</a><a href="desserts.html">Desserts</a><a href="cakes.html">Cakes</a><a href="custom-cakes.html">Custom Cakes</a><a href="help-me-choose.html" aria-current="page">Help Me Choose</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-<small>Independent academic web-development concept. This is not the official website of Baker's Castle and is not endorsed by the business. Phone and hours are as listed on magicpin; prices are as listed on Zomato and magicpin and may differ in store. Please confirm with the bakery.</small></div></footer><a id="up" href="#top" aria-label="Back to top">↑</a><script src="js/data.js"></script><script src="js/script.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Me Choose | Baker's Castle</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="w">
+      <a href="index.html" class="brand">
+        <img src="images/baker-castle-logo.png" alt="Baker's Castle logo">
+        Baker's Castle
+      </a>
+      <button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="cakes.html">Cakes</a>
+        <a href="desserts.html">Desserts</a>
+        <a href="custom-cakes.html">Custom Cakes</a>
+        <a href="help-me-choose.html" aria-current="page">Help Me Choose</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="w">
+      <span class="it">Not sure what to order?</span>
+      <h1>Help Me Choose</h1>
+      <p class="lead">Answer three quick questions about your occasion and group size to see matching cakes and desserts from our menu.</p>
+
+      <div class="panel" id="help"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="w">
+      <div>
+        <h3>Baker's Castle</h3>
+        <p>Handcrafted cakes, cheesecakes, pastries, and custom celebration bakes in Bhopal.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="cakes.html">Cakes</a>
+        <a href="desserts.html">Desserts</a>
+        <a href="custom-cakes.html">Custom Cakes</a>
+        <a href="help-me-choose.html">Help Me Choose</a>
+      </div>
+      <div>
+        <h3>Bakery</h3>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact &amp; Location</a>
+      </div>
+      <small>Independent academic web-development concept. This is not the official website of Baker's Castle and is not endorsed by the business. Hours and prices are indicative and may differ in store; please confirm with the bakery.</small>
+    </div>
+  </footer>
+
+  <a href="#" id="up" aria-label="Back to top">↑</a>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
