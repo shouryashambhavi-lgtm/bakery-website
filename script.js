@@ -2,7 +2,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
-const IMG = '';
+const IMG = 'images/';
 
 const card = (p) => `
   <article class="card rv">
@@ -135,7 +135,7 @@ if (F) {
   F.date.min = new Date().toISOString().slice(0, 10);
 
   F.file.addEventListener('change', () => {
-    $('#fn').textContent = F.file.files[0] ? F.file.files[0].name + ' (demo only, not uploaded)' : '';
+    $('#fn').textContent = F.file.files ? F.file.files.name + ' (demo only, not uploaded)' : '';
   });
 
   F.addEventListener('submit', (e) => {
@@ -187,9 +187,9 @@ if (H) {
     if (s < 3) {
       H.innerHTML = `
         <p class="tag">Step ${s + 1} of 3</p>
-        <h2>${Q[s][0]}</h2>
+        <h2>${Q[s]}</h2>
         <div class="opts">
-          ${Q[s][1].map((o) => `<button class="chip" data-o="${o}">${o}</button>`).join('')}
+          ${Q[s].map((o) => `<button class="chip" data-o="${o}">${o}</button>`).join('')}
         </div>
       `;
       return;
@@ -307,5 +307,6 @@ if (R) {
 
   R.textContent = `Listed prices range from ${inr(lo)} to ${inr(hi)}.`;
 }
+
 
  
