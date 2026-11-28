@@ -82,8 +82,7 @@ const CUSTOM = [
   ['Designer & vintage', 'Moon and sun vintage-style cakes']
 ].map((c, i) => ({
   img: 'custom-cake-' + String(i + 1).padStart(2, '0'),
-  cat: c[0],
-  label: c[1]
+  cat: c,
+  label: c
 }));
-
 
