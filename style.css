@@ -684,21 +684,4 @@ iframe {
     background: var(--berry);
     flex-direction: column;
     padding: 16px 20px 22px;
-    border-bottom: 2px solid var(--gold);
-  }
-
-  nav.open {
-display: flex;
-}
-.hero .w,
-footer .w,
-.two {
-grid-template-columns: 1fr;
-}
-section {
-padding: 52px 0;
-}
-.arch {
-max-width: 300px;
-}
-} <style.css>
+<style.css>
